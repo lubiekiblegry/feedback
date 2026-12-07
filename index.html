@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14243b">
+<title>Opinie – Toaletowy Skoczek</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+padding:20px;
+background:linear-gradient(160deg,#14243b,#263f60);
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.container{
+width:100%;
+max-width:480px;
+background:#203652;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 35px #0005;
+}
+
+h1{text-align:center;margin-top:0}
+
+.subtitle{
+text-align:center;
+color:#c6d5e8;
+line-height:1.5;
+}
+
+label{
+display:block;
+margin-top:20px;
+margin-bottom:8px;
+font-weight:bold;
+}
+
+textarea,input{
+width:100%;
+padding:14px;
+border:2px solid #526b88;
+border-radius:10px;
+background:#14243b;
+color:white;
+font-size:16px;
+}
+
+textarea{
+min-height:150px;
+resize:vertical;
+}
+
+button{
+width:100%;
+margin-top:22px;
+padding:16px;
+border:0;
+border-radius:12px;
+background:#36c879;
+color:#102b1d;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:disabled{opacity:.6}
+
+#message{
+margin-top:18px;
+text-align:center;
+line-height:1.5;
+font-weight:bold;
+}
+
+.back{
+display:block;
+margin-top:22px;
+text-align:center;
+color:#b9d8ff;
+}
+
+.small{
+margin-top:18px;
+color:#b9c9dc;
+font-size:12px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<h1>💬 Opinie o grze</h1>
+
+<p class="subtitle">
+Toaletowy Skoczek 2.0.0.1<br>
+Masz pomysł na ulepszenie gry? Napisz do nas!
+</p>
+
+<form id="feedbackForm">
+
+<label for="opinia">Twoja opinia</label>
+
+<textarea
+id="opinia"
+maxlength="3000"
+placeholder="Napisz swoją opinię..."
+required></textarea>
+
+<label for="email">Twój e-mail (opcjonalnie)</label>
+
+<input
+id="email"
+type="email"
+maxlength="254"
+placeholder="twoj@email.pl">
+
+<button id="sendButton" type="submit">
+Wyślij opinię
+</button>
+
+</form>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<a class="back" href="/">
+← Wróć do gry
+</a>
+
+<p class="small">
+E-mail jest opcjonalny.
+Nie wpisuj danych prywatnych w treści opinii.
+</p>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var WORKER_URL =
+"https://centralaopinitoaletowyskoczek.creeperekofficial2026.workers.dev/";
+
+var form=document.getElementById("feedbackForm");
+var button=document.getElementById("sendButton");
+var message=document.getElementById("message");
+
+form.addEventListener("submit",async function(event){
+event.preventDefault();
+
+var opinia=document.getElementById("opinia").value.trim();
+var email=document.getElementById("email").value.trim();
+
+if(!opinia){
+message.textContent="Wpisz swoją opinię.";
+return;
+}
+
+button.disabled=true;
+button.textContent="Wysyłanie...";
+message.textContent="";
+
+try{
+var response=await fetch(WORKER_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+opinia:opinia,
+email:email
+})
+});
+
+var result=await response.json();
+
+if(!response.ok||!result.success){
+throw new Error(result.error||"Nie udało się wysłać opinii.");
+}
+
+message.textContent="✅ Dziękujemy! Twoja opinia została wysłana!";
+form.reset();
+
+}catch(error){
+message.textContent="❌ "+error.message;
+}
+
+button.disabled=false;
+button.textContent="Wyślij opinię";
+});
+
+})();
+</script>
+
+</body>
+  </html>
+  
