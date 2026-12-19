@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -13,7 +14,10 @@ body{
 margin:0;
 min-height:100vh;
 padding:20px;
-background:linear-gradient(160deg,#14243b,#263f60);
+background:
+radial-gradient(ellipse at 15% 15%,#648bb966,transparent 45%),
+radial-gradient(ellipse at 85% 85%,#426c9c66,transparent 45%),
+linear-gradient(160deg,#14243b,#263f60);
 color:white;
 font-family:Arial,sans-serif;
 display:flex;
@@ -24,18 +28,38 @@ justify-content:center;
 .container{
 width:100%;
 max-width:480px;
-background:#203652;
-padding:25px;
-border-radius:20px;
-box-shadow:0 10px 35px #0005;
+padding:28px;
+border-radius:26px;
+background:rgba(255,255,255,.105);
+border:1px solid rgba(255,255,255,.25);
+box-shadow:
+0 20px 60px rgba(0,0,0,.35),
+inset 0 1px 1px rgba(255,255,255,.25);
+backdrop-filter:blur(24px);
+-webkit-backdrop-filter:blur(24px);
+position:relative;
+overflow:hidden;
 }
 
-h1{text-align:center;margin-top:0}
+.container:before{
+content:"";
+position:absolute;
+top:0;
+left:10%;
+width:80%;
+height:1px;
+background:linear-gradient(90deg,transparent,#ffffffaa,transparent);
+}
+
+h1{
+text-align:center;
+margin-top:0;
+}
 
 .subtitle{
 text-align:center;
-color:#c6d5e8;
-line-height:1.5;
+color:#d5e5f7;
+line-height:1.6;
 }
 
 label{
@@ -47,12 +71,27 @@ font-weight:bold;
 
 textarea,input{
 width:100%;
-padding:14px;
-border:2px solid #526b88;
-border-radius:10px;
-background:#14243b;
+padding:15px;
+border:1px solid rgba(255,255,255,.3);
+border-radius:15px;
+background:rgba(10,25,45,.38);
 color:white;
 font-size:16px;
+outline:none;
+box-shadow:inset 0 1px 5px #0002;
+transition:.25s;
+}
+
+textarea::placeholder,
+input::placeholder{
+color:#bdcde0;
+}
+
+textarea:focus,
+input:focus{
+border-color:#b9dcff;
+background:rgba(255,255,255,.12);
+box-shadow:0 0 0 3px #8fcaff33;
 }
 
 textarea{
@@ -60,20 +99,41 @@ min-height:150px;
 resize:vertical;
 }
 
+.email-info{
+margin-top:8px;
+color:#d5e5f7;
+font-size:12px;
+line-height:1.5;
+}
+
 button{
 width:100%;
 margin-top:22px;
 padding:16px;
-border:0;
-border-radius:12px;
-background:#36c879;
-color:#102b1d;
+border:1px solid rgba(255,255,255,.35);
+border-radius:16px;
+background:rgba(93,220,157,.22);
+color:white;
 font-size:17px;
 font-weight:bold;
 cursor:pointer;
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+box-shadow:
+0 8px 25px #0003,
+inset 0 1px 1px #ffffff55;
+transition:.25s;
 }
 
-button:disabled{opacity:.6}
+button:active{
+transform:scale(.97);
+background:rgba(93,220,157,.4);
+}
+
+button:disabled{
+opacity:.6;
+cursor:wait;
+}
 
 #message{
 margin-top:18px;
@@ -86,14 +146,25 @@ font-weight:bold;
 display:block;
 margin-top:22px;
 text-align:center;
-color:#b9d8ff;
+color:#c8e1ff;
+text-decoration:none;
+transition:.2s;
+}
+
+.back:hover{
+color:white;
 }
 
 .small{
 margin-top:18px;
-color:#b9c9dc;
+color:#c4d4e7;
 font-size:12px;
 text-align:center;
+line-height:1.5;
+}
+
+@media(max-width:400px){
+.container{padding:21px}
 }
 </style>
 </head>
@@ -119,13 +190,19 @@ maxlength="3000"
 placeholder="Napisz swoją opinię..."
 required></textarea>
 
-<label for="email">Twój e-mail (opcjonalnie)</label>
+<label for="email">Twój e-mail (wymagany)</label>
 
 <input
 id="email"
 type="email"
 maxlength="254"
-placeholder="twoj@email.pl">
+placeholder="twoj@email.pl"
+autocomplete="email"
+required>
+
+<p class="email-info">
+E-mail jest wymagany, by uzyskać odpowiedź.
+</p>
 
 <button id="sendButton" type="submit">
 Wyślij opinię
@@ -141,8 +218,8 @@ href="https://lubiekiblegry.github.io/toaletowyskoczek/">
 </a>
 
 <p class="small">
-E-mail jest opcjonalny.
 Nie wpisuj danych prywatnych w treści opinii.
+Twój e-mail służy do udzielenia odpowiedzi.
 </p>
 
 </main>
@@ -166,6 +243,16 @@ var email=document.getElementById("email").value.trim();
 
 if(!opinia){
 message.textContent="Wpisz swoją opinię.";
+return;
+}
+
+if(!email){
+message.textContent="Podaj adres e-mail, aby uzyskać odpowiedź.";
+return;
+}
+
+if(!document.getElementById("email").checkValidity()){
+message.textContent="Podaj prawidłowy adres e-mail.";
 return;
 }
 
