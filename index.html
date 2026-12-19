@@ -32,29 +32,15 @@ padding:28px;
 border-radius:26px;
 background:rgba(255,255,255,.105);
 border:1px solid rgba(255,255,255,.25);
-box-shadow:
-0 20px 60px rgba(0,0,0,.35),
-inset 0 1px 1px rgba(255,255,255,.25);
+box-shadow:0 20px 60px #0006,
+inset 0 1px 1px #ffffff40;
 backdrop-filter:blur(24px);
 -webkit-backdrop-filter:blur(24px);
 position:relative;
 overflow:hidden;
 }
 
-.container:before{
-content:"";
-position:absolute;
-top:0;
-left:10%;
-width:80%;
-height:1px;
-background:linear-gradient(90deg,transparent,#ffffffaa,transparent);
-}
-
-h1{
-text-align:center;
-margin-top:0;
-}
+h1{text-align:center;margin-top:0}
 
 .subtitle{
 text-align:center;
@@ -72,25 +58,21 @@ font-weight:bold;
 textarea,input{
 width:100%;
 padding:15px;
-border:1px solid rgba(255,255,255,.3);
+border:1px solid #ffffff55;
 border-radius:15px;
-background:rgba(10,25,45,.38);
+background:#0a192d66;
 color:white;
 font-size:16px;
 outline:none;
-box-shadow:inset 0 1px 5px #0002;
 transition:.25s;
 }
 
-textarea::placeholder,
-input::placeholder{
+textarea::placeholder,input::placeholder{
 color:#bdcde0;
 }
 
-textarea:focus,
-input:focus{
+textarea:focus,input:focus{
 border-color:#b9dcff;
-background:rgba(255,255,255,.12);
 box-shadow:0 0 0 3px #8fcaff33;
 }
 
@@ -108,31 +90,31 @@ line-height:1.5;
 
 button{
 width:100%;
-margin-top:22px;
+margin-top:18px;
 padding:16px;
-border:1px solid rgba(255,255,255,.35);
+border:1px solid #ffffff55;
 border-radius:16px;
-background:rgba(93,220,157,.22);
+background:#ffffff20;
 color:white;
-font-size:17px;
+font-size:16px;
 font-weight:bold;
 cursor:pointer;
 backdrop-filter:blur(15px);
 -webkit-backdrop-filter:blur(15px);
-box-shadow:
-0 8px 25px #0003,
+box-shadow:0 8px 25px #0003,
 inset 0 1px 1px #ffffff55;
-transition:.25s;
+transition:.2s;
 }
 
-button:active{
-transform:scale(.97);
-background:rgba(93,220,157,.4);
-}
+button:active{transform:scale(.97)}
 
 button:disabled{
 opacity:.6;
 cursor:wait;
+}
+
+.log-button{
+background:rgba(130,180,255,.18);
 }
 
 #message{
@@ -148,11 +130,6 @@ margin-top:22px;
 text-align:center;
 color:#c8e1ff;
 text-decoration:none;
-transition:.2s;
-}
-
-.back:hover{
-color:white;
 }
 
 .small{
@@ -161,6 +138,66 @@ color:#c4d4e7;
 font-size:12px;
 text-align:center;
 line-height:1.5;
+}
+
+/* Okno logu aktualizacji */
+
+.modal{
+position:fixed;
+inset:0;
+z-index:10;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+}
+
+.modal.show{display:flex}
+
+.modal-content{
+width:100%;
+max-width:420px;
+max-height:80vh;
+overflow-y:auto;
+padding:25px;
+border-radius:25px;
+background:rgba(35,59,86,.88);
+border:1px solid #ffffff55;
+box-shadow:0 20px 60px #0008,
+inset 0 1px 1px #ffffff44;
+backdrop-filter:blur(25px);
+-webkit-backdrop-filter:blur(25px);
+}
+
+.modal-content h2{
+text-align:center;
+margin-top:0;
+}
+
+.update{
+margin-top:18px;
+padding:15px;
+border-radius:15px;
+background:#ffffff12;
+border:1px solid #ffffff25;
+}
+
+.update h3{
+margin:0 0 10px;
+color:#c9e2ff;
+}
+
+.update p{
+margin:0;
+line-height:1.6;
+color:#e0eafa;
+}
+
+.close-button{
+background:#ffffff20;
 }
 
 @media(max-width:400px){
@@ -176,7 +213,7 @@ line-height:1.5;
 <h1>💬 Opinie o grze</h1>
 
 <p class="subtitle">
-Toaletowy Skoczek 2.0.0.2<br>
+Toaletowy Skoczek<br>
 Masz pomysł na ulepszenie gry? Napisz do nas!
 </p>
 
@@ -212,6 +249,10 @@ Wyślij opinię
 
 <div id="message" role="status" aria-live="polite"></div>
 
+<button class="log-button" type="button" id="openLog">
+📋 Log aktualizacji
+</button>
+
 <a class="back"
 href="https://lubiekiblegry.github.io/toaletowyskoczek/">
 ← Wróć do gry
@@ -224,6 +265,50 @@ Twój e-mail służy do udzielenia odpowiedzi.
 
 </main>
 
+<!-- Okno logu -->
+
+<div class="modal" id="logModal"
+role="dialog" aria-modal="true"
+aria-labelledby="logTitle">
+
+<div class="modal-content">
+
+<h2 id="logTitle">📋 Log aktualizacji</h2>
+
+<div class="update">
+<h3>Wersja 1.0.0.1</h3>
+<p>
+Pierwsza aktualizacja Liquid Glass.
+<br><br>
+• Nowy szklany wygląd formularza.<br>
+• Przezroczysty panel.<br>
+• Szklane pola tekstowe.<br>
+• Nowy wygląd przycisków.<br>
+• Wymagany adres e-mail do uzyskania odpowiedzi.<br>
+• Komunikaty formularza.
+</p>
+</div>
+
+<div class="update">
+<h3>Wersja 1.0.0.0</h3>
+<p>
+Pierwsze wydanie formularza opinii.
+<br><br>
+• Możliwość wysyłania opinii.<br>
+• Połączenie z Cloudflare Worker.<br>
+• Formularz kontaktowy.<br>
+• Podstawowy wygląd strony.
+</p>
+</div>
+
+<button class="close-button"
+type="button" id="closeLog">
+Zamknij
+</button>
+
+</div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -234,6 +319,29 @@ var WORKER_URL =
 var form=document.getElementById("feedbackForm");
 var button=document.getElementById("sendButton");
 var message=document.getElementById("message");
+var modal=document.getElementById("logModal");
+
+document.getElementById("openLog").addEventListener("click",function(){
+modal.classList.add("show");
+document.getElementById("closeLog").focus();
+});
+
+function closeModal(){
+modal.classList.remove("show");
+document.getElementById("openLog").focus();
+}
+
+document.getElementById("closeLog").addEventListener("click",closeModal);
+
+modal.addEventListener("click",function(event){
+if(event.target===modal)closeModal();
+});
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"&&modal.classList.contains("show")){
+closeModal();
+}
+});
 
 form.addEventListener("submit",async function(event){
 event.preventDefault();
